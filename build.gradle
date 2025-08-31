@@ -1,0 +1,77 @@
+buildscript {
+    ext {
+        //kotlinCompiler
+        kotlinCompilerExtensionVersion = '1.1.1'
+
+        // Sdk and tools
+        minSdkVersion = 21
+        targetSdkVersion = 33
+        compileSdkVersion = 33
+
+        //Gradle and kotlin
+        gradleVersion = '7.3.1'
+        kotlinVersion = '1.6.10'
+
+        // App dependencies
+        ktxVersion = '1.9.0'
+        lifecycleVersion = '2.5.1'
+        composeUiVersion = '1.3.3'
+        appCompatVersion = '1.6.0-beta01'
+        materialVersion = '1.3.1'
+        junitVersion = '4.13.2'
+        testExtJunitVersion = '1.1.5'
+        espressoVersion = '3.5.1'
+        constraintVersion = '1.0.1'
+        hiltVersion = '2.44.2'
+        hiltAndroidXVersion = '1.0.0-alpha03'
+        coroutinesVersion = '1.4.3'
+//        coroutinesLifecycleVersion = '1.0.0-beta01'
+        retrofitVersion = '2.9.0'
+        okhttpVersion = '5.0.0-alpha.2'
+        moshiVerion = '1.13.0'
+        paperVersion = '2.7.2'
+        systemUIControllerVersion = '0.28.0'
+        navigationVersion = '2.5.3'
+        navAnimationVersion = '0.24.10-beta'
+        pagerVersion = '0.23.1'
+        coilVersion = '2.2.2'
+        spinnerVersion = '1.2.0'
+        flowlayoutVersion = '0.28.0'
+        ratingBarVersion = '1.2.4'
+        pagingVersion = "3.1.1"
+        lottieVersion = "6.0.0"
+        pdfVersion = "1.0.0"
+        mapVersion = "2.10.0"
+        mapServiceVersion = "18.1.0"
+        locationServiceVersion = "21.0.1"
+        bottomSheetVersion = "1.1.0"
+        QRCodeVersion = "3.5.0"
+    }
+
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        gradlePluginPortal()
+    }
+
+    dependencies {
+        classpath "com.android.tools.build:gradle:$gradleVersion"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+        classpath "com.google.dagger:hilt-android-gradle-plugin:$hiltVersion"
+    }
+}
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        gradlePluginPortal()
+    }
+}

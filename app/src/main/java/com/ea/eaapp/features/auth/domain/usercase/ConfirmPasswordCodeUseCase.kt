@@ -1,0 +1,17 @@
+package com.ea.eaapp.features.auth.domain.usercase
+
+import com.ea.eaapp.core.generic.usecase.BaseUseCase
+import com.ea.eaapp.features.auth.domain.model.ConfirmByEmail
+import com.ea.eaapp.features.auth.domain.repository.AuthRepository
+import com.ea.eaapp.features.common.state_render.DataState
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
+
+class ConfirmPasswordCodeUseCase @Inject constructor(
+    private val userRepository: AuthRepository
+) : BaseUseCase<ConfirmByEmail, Flow<DataState<Unit>>> {
+
+    override suspend fun execute(input: ConfirmByEmail): Flow<DataState<Unit>> {
+        return userRepository.confirmPasswordCode(input)
+    }
+}
